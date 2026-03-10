@@ -6,6 +6,7 @@ AI-powered code security and log analysis platform using Docker and Ollama.
 ![Docker](https://img.shields.io/badge/docker-required-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11-blue.svg)
 ![React](https://img.shields.io/badge/react-18-blue.svg)
+[![Buy Me a Coffee](https://img.shields.io/badge/buy_me_a_coffee-donate-blue.svg)](https://buymeacoffee.com/donatodelpo)
 
 ## 🎯 Features
 
@@ -246,6 +247,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📧 Contact
 
 Donato del Peschio - [@donatodelpeschio](https://donatodelpeschio.it)
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-yellow?logo=buymeacoffee)](https://buymeacoffee.com/donatodelpo)
 
 Project Link: [https://github.com/donatodelpeschio/sentinelai](https://github.com/yourusername/sentinelai)
 
