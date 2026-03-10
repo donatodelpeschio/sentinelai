@@ -1,0 +1,65 @@
+
+services:
+  # Ollama service for AI analysis
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sentinelai-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - sentinelai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Backend API service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sentinelai-backend
+    volumes:
+      - ./backend:/app
+      - analysis_target:/analysis:ro  # Mount point for project to analyze (read-only)
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - ollama
+    networks:
+      - sentinelai-network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend GUI service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sentinelai-frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - sentinelai-network
+    environment:
+      - VITE_API_URL=http://localhost:8000
+
+networks:
+  sentinelai-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
+    driver: local
+  analysis_target:
+    driver: local
